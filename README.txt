@@ -1,14 +1,18 @@
-JAPANESE N5 — 90 DAY STUDY APP
+JAPANESE N5 — DAILY LESSON APP
 
-Files:
-- index.html: the app
-- manifest.webmanifest: installable app metadata
-- sw.js: offline caching
+What's improved in this version:
+- Daily lesson pages teach five new characters and five lesson-specific words.
+- Each lesson includes three practical Japanese phrases with meanings and usage notes.
+- The next lesson starts with a recall review of the previous lesson's five words.
+- Optional handwriting checklist: write each character three times on paper or with a stylus.
+- The 10-question quiz is built from that day's five characters and five vocabulary words.
+- Progress and marked-known vocabulary are saved locally in the browser on this device.
 
-Quick start:
-1. Open index.html in a browser to use the app locally.
-2. For Android home-screen installation and offline caching, host these files on an HTTPS static host (for example GitHub Pages).
-3. Open the HTTPS site in Chrome on your Samsung phone.
-4. Chrome menu (⋮) → Add to Home screen / Install app.
+The first 20 lessons cover the basic hiragana and katakana rows. Later lessons introduce core kanji sets. This is a learning companion/prototype, not a complete official JLPT syllabus or a substitute for listening practice and full mock exams.
 
-Progress is saved locally in the browser on that device. Clearing browser site data may erase it. This starter app has an editable 90-day outline, vocabulary flashcards, a 30-kanji starter set, quizzes and progress tracking. It does not sync across devices.
+Install on Samsung / Android:
+1. Host the extracted files on an HTTPS static host (GitHub Pages is one option).
+2. Open the website in Chrome on your Samsung phone.
+3. Chrome menu (⋮) → Add to Home screen / Install app.
+
+Progress is stored locally in browser site data and does not sync across devices. Clearing site data can erase it.
