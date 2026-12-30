@@ -16,3 +16,5 @@ Install on Samsung / Android:
 3. Chrome menu (⋮) → Add to Home screen / Install app.
 
 Progress is stored locally in browser site data and does not sync across devices. Clearing site data can erase it.
+
+Quiz update: each new quiz now shuffles the four answer choices independently for every question and randomly selects three distractors from the other lesson items. Restarting a quiz generates a fresh order and distractor mix.
