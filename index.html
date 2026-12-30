@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="description" content="A minimal 90-day Japanese JLPT N5 study companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Japanese N5 — 90 Day Study</title>
+<style>
+:root{--bg:#f7f7f4;--paper:#fff;--ink:#202521;--muted:#707a72;--line:#e5e8e2;--green:#285c48;--pale:#e9f1eb;--red:#b64b45;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:760px;margin:auto;padding:18px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 18px}.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.streak{font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:13px}.hero{background:var(--green);color:white;border-radius:24px;padding:23px;margin-bottom:16px}.hero p{color:#dce9e0;margin:6px 0 18px}.hero .row{display:flex;justify-content:space-between;align-items:end}.progress{height:8px;border-radius:9px;background:#527565;overflow:hidden}.progress span{display:block;height:100%;background:#c9e5d0;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.stat{font-size:25px;font-weight:750}.statlabel{font-size:12px;color:var(--muted)}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:#fff;font-weight:700}.btn.secondary{background:var(--pale);color:var(--green)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}.full{width:100%}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fffF;border-top:1px solid var(--line);backdrop-filter:blur(14px);display:flex;justify-content:center;z-index:5;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.tabs button{flex:1;max-width:150px;border:0;background:none;color:var(--muted);font-size:11px;padding:7px 2px}.tabs button b{display:block;font-size:19px;font-weight:500}.tabs button.active{color:var(--green);font-weight:800}
+.tag{display:inline-block;border-radius:99px;background:var(--pale);color:var(--green);font-size:11px;font-weight:750;padding:4px 8px}.lessonchar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.char{background:#f4f6f2;border:1px solid var(--line);border-radius:13px;text-align:center;padding:12px 3px}.char strong{display:block;font-size:29px;line-height:1.2}.char small{color:var(--muted);font-size:11px}.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item.done{background:#f0f6f1}.item button{border:0;background:var(--pale);color:var(--green);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}
+.quizopt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.quizopt.selected{border:2px solid var(--green);background:var(--pale)}.feedback{background:var(--pale);border-radius:12px;padding:12px;margin-top:10px}
+input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}.hide{display:none!important}.kanji{font-size:32px;font-weight:700}.daypill{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:10px;background:var(--pale);color:var(--green);font-weight:800}
+@media(min-width:600px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand">日本語 N5 <small>90-day study plan</small></div><div class="streak" id="streak">🔥 0 day streak</div></header>
+<main id="app"></main>
+</div>
+<nav class="tabs">
+<button data-tab="home" class="active"><b>⌂</b>Home</button>
+<button data-tab="learn"><b>学</b>Learn</button>
+<button data-tab="cards"><b>▤</b>Flashcards</button>
+<button data-tab="kanji"><b>漢</b>Kanji</button>
+<button data-tab="progress"><b>◷</b>Progress</button>
+</nav>
+<script>
+const rows=[
+["Hiragana foundations","Learn あいうえお and the K/S/T/N/H/M/Y/R/W rows.","Kana recognition and pronunciation"],
+["Katakana foundations","Learn ア イ ウ エ オ and the remaining basic katakana.","Loanwords and kana reading"],
+["Basic sentences","Introductions, nouns, です, questions and の.","Build simple statements"],
+["Particles","は, が, を, に, で, へ, と, から, まで.","Choose the correct particle"],
+["Verbs","ます, ません, ました, ませんでした and verb groups.","Conjugate common verbs"],
+["Adjectives","い-adjectives, な-adjectives, negatives and past forms.","Describe people and things"],
+["Existence and location","あります, います, demonstratives and location phrases.","Describe where things are"],
+["Time and numbers","Numbers, dates, clocks, counters and routines.","Read schedules and dates"],
+["て-form","Verb て-form, requests, permission, prohibition and ています.","Use basic て-form patterns"],
+["Preferences and comparison","好き, きらい, ほしい, より, いちばん and invitations.","Express preferences"],
+["Kanji and reading","Core kanji, common compounds and short passages.","Read simple N5 texts"],
+["Full revision","Review grammar, vocabulary, kanji, reading and listening.","Mixed practice"],
+["Final preparation","Timed mock exams, error review and exam strategy.","N5 readiness"]
+];
+const dayTitles=[
+["あ行: あ・い・う・え・お","か行: か・き・く・け・こ","さ行: さ・し・す・せ・そ","た行: た・ち・つ・て・と","な行: な・に・ぬ・ね・の","は行: は・ひ・ふ・へ・ほ","Review: first 30 hiragana"],
+["ア行: ア・イ・ウ・エ・オ","カ行 and サ行","タ行 and ナ行","ハ行 and マ行","ヤ行・ラ行・ワ行・ン","Dakuten and combinations","Katakana review"],
+["私は〜です","ですか: questions","じゃありません","の: possession","も: also","Self-introduction practice","Week 3 review"],
+["は: topic","が: subject","を: object","に: time and destination","で: action location","へ・と・から・まで","Particle review"],
+["Verb groups","ます form","ません form","ました form","ませんでした form","Conjugation comparison","Verb review"],
+["い-adjectives","な-adjectives","Negative adjectives","Past adjectives","Describe people","Noun and adjective combinations","Adjective review"],
+["あります","います","あります vs います","ここ・そこ・あそこ","Location particles","Describe a room","Location review"],
+["Numbers 1–100","Hours and minutes","Days and months","Dates","Counters","Daily schedules","Time and number review"],
+["て-form introduction","て-form conjugation","てください","てもいいです","てはいけません","ています","て-form review"],
+["好き・きらい","ほしい","より","いちばん","から: because","ましょう・ませんか","Preference review"],
+["People and number kanji","Time and date kanji","Places and directions","Action kanji","Compound words","Short reading passages","Kanji and reading review"],
+["Nouns and particles","Verb conjugations","Adjectives","て-form and sentence structure","Kanji and vocabulary","Listening practice","Full practice examination"],
+["Weak grammar review","Vocabulary and kanji","Reading comprehension","Listening comprehension","Timed mock exam","Final error review"]
+];
+const vocab=[
+["あい","ai","love"],["いえ","ie","house"],["うえ","ue","above / up"],["あお","ao","blue"],["いい","ii","good"],["かお","kao","face"],["ここ","koko","here"],["こえ","koe","voice"],["あき","aki","autumn"],["かき","kaki","persimmon"],["きく","kiku","chrysanthemum"],["ねこ","neko","cat"],["いぬ","inu","dog"],["みず","mizu","water"],["ほん","hon","book"],["ひと","hito","person"],["やま","yama","mountain"],["かわ","kawa","river"],["がくせい","gakusei","student"],["せんせい","sensei","teacher"],["ともだち","tomodachi","friend"],["にほん","nihon","Japan"],["きょう","kyou","today"],["あした","ashita","tomorrow"],["たべます","tabemasu","eat"],["のみます","nomimasu","drink"],["いきます","ikimasu","go"],["みます","mimasu","see / watch"],["よみます","yomimasu","read"],["かきます","kakimasu","write"]];
+const kanji=[
+["一","いち / ひと","one","一つ（ひとつ） one"],["二","に / ふた","two","二つ（ふたつ） two"],["三","さん / み","three","三つ（みっつ） three"],["四","し / よん","four","四月（しがつ） April"],["五","ご / いつ","five","五つ（いつつ） five"],["六","ろく / む","six","六つ（むっつ） six"],["七","しち / なな","seven","七つ（ななつ） seven"],["八","はち / や","eight","八つ（やっつ） eight"],["九","きゅう / く","nine","九つ（ここのつ） nine"],["十","じゅう / とお","ten","十日（とおか） tenth day"],["日","にち / ひ","day / sun","日本（にほん） Japan"],["月","げつ / つき","month / moon","月曜日（げつようび） Monday"],["人","じん / ひと","person","日本人（にほんじん） Japanese person"],["山","さん / やま","mountain","富士山（ふじさん） Mt. Fuji"],["川","せん / かわ","river","川（かわ） river"],["水","すい / みず","water","水曜日（すいようび） Wednesday"],["木","もく / き","tree","木曜日（もくようび） Thursday"],["金","きん / かね","gold / money","お金（おかね） money"],["火","か / ひ","fire","火曜日（かようび） Tuesday"],["土","ど / つち","soil","土曜日（どようび） Saturday"],["大","だい / おお","big","大学（だいがく） university"],["小","しょう / ちい","small","小さい（ちいさい） small"],["中","ちゅう / なか","inside / middle","中（なか） inside"],["上","じょう / うえ","above","上（うえ） above"],["下","か / した","below","下（した） below"],["左","さ / ひだり","left","左（ひだり） left"],["右","う / みぎ","right","右（みぎ） right"],["本","ほん / もと","book / origin","本（ほん） book"],["学","がく / まな","study","学生（がくせい） student"],["校","こう","school","学校（がっこう） school"]
+];
+const quizBank=[
+{q:"Which hiragana is pronounced 'ki'?",o:["か","き","く","け"],a:1,why:"き = ki."},
+{q:"What does いえ mean?",o:["love","house","blue","voice"],a:1,why:"いえ (ie) means house."},
+{q:"Which particle marks the direct object?",o:["は","を","で","に"],a:1,why:"を marks the direct object of many verbs."},
+{q:"What is the polite negative of たべます?",o:["たべました","たべません","たべて","たべたい"],a:1,why:"たべません means do not eat."},
+{q:"Which means 'there is a person' (animate)?",o:["あります","います","です","します"],a:1,why:"います is used for people and animals."},
+{q:"What does 水 mean?",o:["fire","tree","water","mountain"],a:2,why:"水 means water; its common reading is みず."},
+{q:"What does てください express?",o:["Please do","Must not do","May do","Because"],a:0,why:"てください is a polite request."},
+{q:"Which means 'today'?",o:["あした","きのう","きょう","まいにち"],a:2,why:"きょう means today."},
+{q:"In りんごが好きです, what does 好き mean?",o:["dislike","like","buy","read"],a:1,why:"好き means like / fond of."},
+{q:"Which is the correct order of the K-row?",o:["かきくけこ","かくきこけ","きかくけこ"],a:0,why:"The vowel order is a, i, u, e, o."}
+];
+const defaultState={done:[],quizScores:{},known:[],kanjiKnown:[],day:1,lastStudy:null};
+let state=load();
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("n5state")||"{}")}}catch(e){return {...defaultState}}}
+function save(){localStorage.setItem("n5state",JSON.stringify(state));document.getElementById("streak").textContent="🔥 "+streak()+" day streak"}
+function streak(){return state.lastStudy?1:0}
+function weekFor(d){return Math.min(12,Math.floor((d-1)/7))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let tab="home",quizIndex=0,quizAnswers={},activeDay=1,flashIndex=0,flashBack=false;
+const app=document.getElementById("app");
+function header(title,sub){return `<div class="muted small">${sub}</div><h1>${title}</h1>`}
+function progressPct(){return Math.round(state.done.length/90*100)}
+function render(){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ document.getElementById("streak").textContent="🔥 "+streak()+" day streak";
+ if(tab==="home")home(); if(tab==="learn")learn(); if(tab==="cards")cards(); if(tab==="kanji")kanjiView(); if(tab==="progress")progress();
+}
+function home(){
+ const d=state.day,w=weekFor(d),lesson=dayTitles[w][(d-1)%7];
+ app.innerHTML=`<section class="hero"><div class="tag" style="background:#dce9e0;color:#285c48">YOUR 90-DAY PLAN</div><div class="row" style="margin-top:13px"><div><h1>Small steps.<br>Steady progress.</h1><p>Build your Japanese, one day at a time.</p></div><div style="font-size:45px">日本語</div></div><div class="row"><b>Day ${d} of 90</b><b>${progressPct()}%</b></div><div class="progress"><span style="width:${progressPct()}%"></span></div></section>
+ <div class="grid three"><div class="card"><div class="stat">${state.done.length}</div><div class="statlabel">Days completed</div></div><div class="card"><div class="stat">${state.known.length}</div><div class="statlabel">Words known</div></div><div class="card"><div class="stat">${state.kanjiKnown.length}</div><div class="statlabel">Kanji known</div></div></div>
+ <section class="card"><div class="row between"><span class="tag">TODAY'S LESSON</span><span class="muted small">60 minutes</span></div><h2 style="margin-top:12px">Day ${d}: ${esc(lesson)}</h2><p class="muted small">${esc(rows[w][1])}</p><button class="btn full" onclick="openDay(${d})">Open lesson →</button></section>
+ <section class="card"><h2>Your study path</h2><div class="list">${rows.slice(0,4).map((r,i)=>`<div class="item"><div><b>Week ${i+1}: ${r[0]}</b><div class="muted small">${r[2]}</div></div><span class="tag">${i<Math.ceil(d/7)?"Started":"Upcoming"}</span></div>`).join("")}</div><button class="btn ghost full" style="margin-top:10px" onclick="tab='learn';render()">View all 90 days</button></section>`;
+}
+function openDay(d){activeDay=d;tab="learn";render()}
+function learn(){
+ const w=weekFor(activeDay),lesson=dayTitles[w][(activeDay-1)%7],done=state.done.includes(activeDay);
+ app.innerHTML=`${header("90-day curriculum","LEARN · DAY-BY-DAY")}<div class="card"><div class="row between"><span class="tag">DAY ${activeDay} · WEEK ${w+1}</span>${done?'<span class="tag">✓ Completed</span>':""}</div><h2 style="margin-top:12px">${esc(lesson)}</h2><p class="muted">${esc(rows[w][1])}</p><h3>Today's 60-minute plan</h3><div class="list">${[["10 min","Kana / kanji recognition"],["15 min","Vocabulary and spaced review"],["15 min","Grammar concept and examples"],["10 min","Reading and writing"],["10 min","Recall quiz and listening"]].map(x=>`<div class="item"><b>${x[0]}</b><span class="muted small">${x[1]}</span></div>`).join("")}</div></div>
+ <div class="card"><h2>Study focus</h2><p>${esc(rows[w][2])}</p>${lesson.includes("あ行")?'<div class="lessonchar">'+["あ|a","い|i","う|u","え|e","お|o"].map(x=>{let a=x.split("|");return `<div class="char"><strong>${a[0]}</strong><small>${a[1]}</small></div>`}).join("")+'</div>':lesson.includes("か行")?'<div class="lessonchar">'+["か|ka","き|ki","く|ku","け|ke","こ|ko"].map(x=>{let a=x.split("|");return `<div class="char"><strong>${a[0]}</strong><small>${a[1]}</small></div>`}).join("")+'</div>':`<p class="muted small">Use the weekly focus above, then review the matching vocabulary and quiz questions.</p>`}</div>
+ <div class="card"><h2>Vocabulary preview</h2>${vocab.slice(Math.max(0,(w*2)%vocab.length),Math.max(0,(w*2)%vocab.length)+5).map(v=>`<div class="item"><div><b>${v[0]} <span class="muted small">${v[1]}</span></b><div class="muted small">${v[2]}</div></div><button onclick="markWord('${v[0]}')">${state.known.includes(v[0])?"Known ✓":"Know it"}</button></div>`).join("")}</div>
+ <div class="card"><h2>Quick check</h2><p class="muted small">Take a short mixed review. Your score is saved on this device.</p><button class="btn full" onclick="startQuiz()">Start 10-question quiz</button></div>
+ <div class="row between"><button class="btn ghost" onclick="activeDay=Math.max(1,activeDay-1);render()" ${activeDay===1?"disabled":""}>← Previous</button><button class="btn" onclick="completeDay(${activeDay})">${done?"Completed ✓":"Mark day complete"}</button><button class="btn ghost" onclick="activeDay=Math.min(90,activeDay+1);render()">Next →</button></div>
+ <div style="height:14px"></div><details class="card"><summary><b>All 90 days</b></summary><div class="list" style="margin-top:12px">${Array.from({length:90},(_,i)=>`<div class="item"><div><b>Day ${i+1}</b><div class="muted small">${esc(dayTitles[weekFor(i+1)][i%7])}</div></div><button onclick="openDay(${i+1})">${state.done.includes(i+1)?"✓":"Open"}</button></div>`).join("")}</div></details>`;
+}
+function completeDay(d){if(!state.done.includes(d))state.done.push(d);state.day=Math.min(90,Math.max(state.day,d+1));state.lastStudy=new Date().toISOString().slice(0,10);save();render()}
+function markWord(w){if(!state.known.includes(w))state.known.push(w);save();render()}
+function startQuiz(){quizIndex=0;quizAnswers={};tab="learn";quizScreen()}
+function quizScreen(){const q=quizBank[quizIndex];app.innerHTML=`${header("Quick review","QUIZ · QUESTION "+(quizIndex+1)+" OF 10")}<div class="progress"><span style="width:${(quizIndex+1)*10}%"></span></div><div class="card" style="margin-top:14px"><h2>${esc(q.q)}</h2>${q.o.map((o,i)=>`<button class="quizopt ${quizAnswers[quizIndex]===i?"selected":""}" onclick="quizAnswers[quizIndex]=${i};quizScreen()">${esc(o)}</button>`).join("")}<div class="row between" style="margin-top:14px"><button class="btn ghost" onclick="quizIndex=Math.max(0,quizIndex-1);quizScreen()" ${quizIndex===0?"disabled":""}>Back</button><button class="btn" onclick="if(quizAnswers[quizIndex]===undefined){alert('Choose an answer first.');return} if(quizIndex<9){quizIndex++;quizScreen()}else{finishQuiz()}">${quizIndex===9?"Finish":"Next"}</button></div></div>`}
+function finishQuiz(){let score=quizBank.filter((q,i)=>quizAnswers[i]===q.a).length;state.quizScores[new Date().toISOString().slice(0,10)]=score;save();app.innerHTML=`${header("Quiz complete","YOUR RESULT")}<div class="card"><div class="stat">${score}/10</div><h2>${score>=8?"Good work!":"Keep practicing."}</h2><p class="muted">Target score: 8/10. Review the explanations below.</p>${quizBank.map((q,i)=>`<div class="item"><div><b>${i+1}. ${esc(q.q)}</b><div class="muted small">Correct: ${esc(q.o[q.a])}. ${esc(q.why)}</div></div><b>${quizAnswers[i]===q.a?"✓":"×"}</b></div>`).join("")}<button class="btn full" onclick="tab='learn';render()">Back to learning</button></div>`}
+function cards(){let v=vocab[flashIndex%vocab.length];app.innerHTML=`${header("Vocabulary cards","FLASHCARDS · "+(flashIndex+1)+" OF "+vocab.length)}<div class="card" style="text-align:center;padding:35px 16px;min-height:230px;display:flex;flex-direction:column;justify-content:center" onclick="flashBack=!flashBack;cards()"><div class="muted small">${flashBack?"MEANING":"JAPANESE"}</div><div style="font-size:48px;font-weight:750;margin:16px">${flashBack?esc(v[2]):esc(v[0])}</div><div class="muted">${flashBack?esc(v[1]):"Tap card to reveal"}</div></div><div class="row"><button class="btn ghost" style="flex:1" onclick="flashIndex=(flashIndex+vocab.length-1)%vocab.length;flashBack=false;cards()">← Previous</button><button class="btn" style="flex:1" onclick="markWord(v[0]);flashIndex=(flashIndex+1)%vocab.length;flashBack=false;cards()">Know it ✓</button><button class="btn ghost" style="flex:1" onclick="flashIndex=(flashIndex+1)%vocab.length;flashBack=false;cards()">Next →</button></div><p class="muted small" style="text-align:center">Tap the card to reveal the English meaning. “Know it” adds the word to your progress.</p><div class="card"><h2>Word list</h2><input type="search" id="wordSearch" placeholder="Search Japanese or English…" oninput="filterWords()"><div id="wordList" class="list" style="margin-top:10px">${wordRows(vocab)}</div></div>`}
+function wordRows(arr){return arr.map(v=>`<div class="item"><div><b>${v[0]} · ${v[1]}</b><div class="muted small">${v[2]}</div></div><button onclick="markWord('${v[0]}')">${state.known.includes(v[0])?"✓ Known":"Know it"}</button></div>`).join("")}
+function filterWords(){let q=document.getElementById("wordSearch").value.toLowerCase();document.getElementById("wordList").innerHTML=wordRows(vocab.filter(v=>v.join(" ").toLowerCase().includes(q)))}
+function kanjiView(){app.innerHTML=`${header("Kanji practice","RECOGNIZE · READ · REMEMBER")}<div class="card"><p class="muted small">A starter set of 30 common beginner kanji. Learn the meaning, a common reading and one example word.</p><div class="grid">${kanji.map((k,i)=>`<div class="item" style="display:block;text-align:center"><div class="kanji">${k[0]}</div><b>${k[2]}</b><div class="muted small">${k[1]}</div><div class="small" style="margin:7px 0">${k[3]}</div><button onclick="markKanji('${k[0]}')">${state.kanjiKnown.includes(k[0])?"Known ✓":"I know this"}</button></div>`).join("")}</div></div>`}
+function markKanji(k){if(!state.kanjiKnown.includes(k))state.kanjiKnown.push(k);save();render()}
+function progress(){app.innerHTML=`${header("Your progress","TRACK YOUR 90-DAY JOURNEY")}<div class="hero"><div class="row between"><div><div class="small" style="color:#dce9e0">COURSE COMPLETION</div><div class="stat">${progressPct()}%</div></div><div style="font-size:36px">進歩</div></div><div class="progress"><span style="width:${progressPct()}%"></span></div><p>${state.done.length} of 90 study days marked complete.</p></div><div class="grid"><div class="card"><div class="stat">${state.known.length}</div><div class="statlabel">Vocabulary marked known</div></div><div class="card"><div class="stat">${state.kanjiKnown.length}</div><div class="statlabel">Kanji marked known</div></div></div><div class="card"><h2>Recent quiz scores</h2>${Object.entries(state.quizScores).length?Object.entries(state.quizScores).slice(-10).reverse().map(([d,s])=>`<div class="item"><b>${d}</b><b>${s}/10</b></div>`).join(""):'<p class="muted">Your quiz scores will appear here after your first quiz.</p>'}</div><div class="card"><h2>Weekly milestones</h2>${rows.map((r,i)=>{let count=state.done.filter(d=>weekFor(d)===i).length;return `<div class="item"><div><b>Week ${i+1}: ${r[0]}</b><div class="muted small">${count}/7 days completed</div></div><span class="tag">${Math.round(count/7*100)}%</span></div>`}).join("")}</div><button class="btn ghost full" onclick="if(confirm('Clear all study progress on this device?')){state={...defaultState};save();render()}">Reset local progress</button>`}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
+render();save();
+if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body></html>

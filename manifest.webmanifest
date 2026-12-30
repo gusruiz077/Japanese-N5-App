@@ -1,0 +1,9 @@
+{
+  "name": "Japanese N5 — 90 Day Study",
+  "short_name": "Japanese N5",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#f7f7f4",
+  "icons": []
+}
