@@ -19,3 +19,5 @@ Cumulative quiz:
 - Each attempt randomly selects items and independently shuffles answer choices.
 
 Study progress is stored locally in the browser on this device. It is not synced to GitHub.
+
+Pronunciation: Tap the “Listen” button beside any lesson character or vocabulary word. Playback uses the device/browser Japanese text-to-speech voice (ja-JP); availability and voice quality depend on installed Samsung/Android voices.
