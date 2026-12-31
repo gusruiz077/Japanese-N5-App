@@ -1,4 +1,4 @@
-const CACHE = 'japanese-n5-v4-cumulative-quiz';
+const CACHE = 'japanese-n5-v6-quiz-answer-index-fix';
 const FILES = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
