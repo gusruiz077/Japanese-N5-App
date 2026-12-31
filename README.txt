@@ -1,20 +1,21 @@
-JAPANESE N5 — DAILY LESSON APP
+Japanese N5 Daily Lessons — Samsung / Android PWA
 
-What's improved in this version:
-- Daily lesson pages teach five new characters and five lesson-specific words.
-- Each lesson includes three practical Japanese phrases with meanings and usage notes.
-- The next lesson starts with a recall review of the previous lesson's five words.
-- Optional handwriting checklist: write each character three times on paper or with a stylus.
-- The 10-question quiz is built from that day's five characters and five vocabulary words.
-- Progress and marked-known vocabulary are saved locally in the browser on this device.
+Files:
+- index.html: the app
+- manifest.webmanifest: install metadata
+- sw.js: offline cache and update handling
 
-The first 20 lessons cover the basic hiragana and katakana rows. Later lessons introduce core kanji sets. This is a learning companion/prototype, not a complete official JLPT syllabus or a substitute for listening practice and full mock exams.
+GitHub Pages:
+1. Upload these files to the root of a GitHub repository.
+2. In Settings > Pages, choose Deploy from a branch, select main and /(root), then Save.
+3. Open the published HTTPS URL in Chrome on your Samsung phone.
+4. Use Chrome menu > Install app or Add to Home screen.
 
-Install on Samsung / Android:
-1. Host the extracted files on an HTTPS static host (GitHub Pages is one option).
-2. Open the website in Chrome on your Samsung phone.
-3. Chrome menu (⋮) → Add to Home screen / Install app.
+Cumulative quiz:
+- The quiz tab unlocks after Day 1 is completed.
+- It includes the continuous sequence of completed lessons from Day 1 onward.
+- Eligible material is five characters and five vocabulary words per lesson.
+- The maximum quiz length is floor(2/3 × eligible items).
+- Each attempt randomly selects items and independently shuffles answer choices.
 
-Progress is stored locally in browser site data and does not sync across devices. Clearing site data can erase it.
-
-Quiz update: each new quiz now shuffles the four answer choices independently for every question and randomly selects three distractors from the other lesson items. Restarting a quiz generates a fresh order and distractor mix.
+Study progress is stored locally in the browser on this device. It is not synced to GitHub.
